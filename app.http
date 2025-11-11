@@ -1,0 +1,103 @@
+### 🌍 Base URL
+@baseUrl = http://localhost:8080
+
+### 🏠 Root Endpoint
+GET {{baseUrl}}/
+Accept: application/json
+
+###
+
+### 📊 Metrics (Prometheus)
+GET {{baseUrl}}/metrics
+Accept: text/plain
+
+###
+
+# ==============================================
+# 🛍️ PRODUCT ROUTES
+# ==============================================
+
+### Get all products
+GET http://localhost:8080/api/products
+
+
+
+
+### Get product by ID
+GET {{baseUrl}}/api/products/1
+Accept: application/json
+
+###
+
+### Add new product
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Chocolate Cake",
+  "description": "Rich chocolate dessert with creamy frosting",
+  "price": 12.99,
+  "stock": 50
+}
+
+###
+
+### Update product
+PUT {{baseUrl}}/api/products/1
+Content-Type: application/json
+
+{
+  "name": "Updated Chocolate Cake",
+  "description": "Updated description with extra frosting",
+  "price": 13.49,
+  "stock": 60
+}
+
+###
+
+### Delete product
+DELETE {{baseUrl}}/api/products/1
+Accept: application/json
+
+###
+
+# ==============================================
+# 🛒 CART ROUTES
+# ==============================================
+
+### Get all cart items
+GET {{baseUrl}}/api/cart
+Accept: application/json
+
+###
+
+### Get cart item by ID
+GET {{baseUrl}}/api/cart/1
+Accept: application/json
+
+###
+
+### Add item to cart
+POST {{baseUrl}}/api/cart
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
+###
+
+### Update cart item quantity
+PUT {{baseUrl}}/api/cart/1
+Content-Type: application/json
+
+{
+  "quantity": 3
+}
+
+###
+
+### Delete cart item
+DELETE {{baseUrl}}/api/cart/1
+Accept: application/json
